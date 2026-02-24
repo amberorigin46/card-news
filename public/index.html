@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>카드뉴스 메이커 - 세계&국내 뉴스</title>
+  <meta name="description" content="세계 뉴스와 국내 뉴스를 키워드로 검색하고 카드뉴스 형태로 확인하세요.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Hero / Header -->
+  <header id="header">
+    <div class="header-bg-anim"></div>
+    <div class="header-content">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2.5" />
+            <rect x="22" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2.5" />
+            <rect x="2" y="22" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2.5" />
+            <rect x="22" y="22" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2.5" opacity=".5" />
+          </svg>
+        </div>
+        <h1 class="logo-text">카드뉴스</h1>
+      </div>
+      <p class="header-subtitle">세계 뉴스와 국내 뉴스를 검색하고<br>카드뉴스로 확인하세요</p>
+
+      <!-- Search Area -->
+      <div class="search-container" id="search-container">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="search-input" placeholder="키워드를 입력하세요 (예: AI, 경제, 정치, 스포츠...)" autocomplete="off">
+          <button id="search-btn" class="search-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12,5 19,12 12,19" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+          <button class="tab active" data-category="all" id="tab-all">📰 전체</button>
+          <button class="tab" data-category="domestic" id="tab-domestic">🇰🇷 국내뉴스</button>
+          <button class="tab" data-category="world" id="tab-world">🌍 세계뉴스</button>
+          <button class="tab" data-category="saved" id="tab-saved">
+            <span class="saved-tab-icon">💾</span> 저장됨
+            <span class="saved-count-badge" id="saved-count-badge" style="display:none;">0</span>
+          </button>
+        </div>
+
+        <!-- Popular Keywords -->
+        <div class="popular-keywords" id="popular-keywords">
+          <span class="keyword-label">인기 키워드</span>
+          <button class="keyword-chip" data-keyword="AI">AI</button>
+          <button class="keyword-chip" data-keyword="경제">경제</button>
+          <button class="keyword-chip" data-keyword="정치">정치</button>
+          <button class="keyword-chip" data-keyword="기술">기술</button>
+          <button class="keyword-chip" data-keyword="환경">환경</button>
+          <button class="keyword-chip" data-keyword="스포츠">스포츠</button>
+          <button class="keyword-chip" data-keyword="문화">문화</button>
+          <button class="keyword-chip" data-keyword="건강">건강</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Network Access Banner -->
+  <div class="network-banner" id="network-banner" style="display: none;">
+    <div class="network-banner-content">
+      <div class="network-banner-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
+          <path d="M2 12h20" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+      </div>
+      <div class="network-banner-text">
+        <strong>🌐 다른 기기에서도 접속 가능!</strong>
+        <span id="network-url">같은 네트워크의 다른 기기에서 아래 주소로 접속하세요</span>
+      </div>
+      <button class="network-banner-close" id="network-banner-close" title="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Status Bar -->
+    <div class="status-bar" id="status-bar">
+      <div class="status-info">
+        <span id="result-count"></span>
+        <span id="search-keyword"></span>
+      </div>
+      <button id="refresh-btn" class="refresh-btn" title="새로고침">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23,4 23,10 17,10" />
+          <polyline points="1,20 1,14 7,14" />
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+        </svg>
+      </button>
+      <button id="clear-saved-btn" class="clear-saved-btn" style="display:none;" title="저장 목록 비우기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3,6 5,6 21,6" />
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+        </svg>
+        전체 삭제
+      </button>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" id="loading-state">
+      <div class="loading-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <p class="loading-text">뉴스를 가져오고 있습니다...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="empty-state" style="display: none;">
+      <div class="empty-icon">
+        <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="35" cy="35" r="25" opacity=".3" />
+          <line x1="53" y1="53" x2="70" y2="70" stroke-width="4" opacity=".3" />
+          <path d="M35 25v20M35 50v2" stroke-width="3" />
+        </svg>
+      </div>
+      <h3>검색 결과가 없습니다</h3>
+      <p>다른 키워드로 검색해보세요</p>
+    </div>
+
+    <!-- Card News Grid -->
+    <div class="card-news-grid" id="card-news-grid"></div>
+
+    <!-- Load More -->
+    <div class="load-more-container" id="load-more-container" style="display: none;">
+      <button id="load-more-btn" class="load-more-btn">더 보기</button>
+    </div>
+  </main>
+
+  <!-- Card News Modal (Full View) -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content" id="modal-content">
+      <button class="modal-close" id="modal-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="card-news-full" id="card-news-full"></div>
+      <div class="modal-actions">
+        <button id="modal-save-btn" class="modal-action-btn modal-save-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+            <polyline points="17,21 17,13 7,13 7,21" />
+            <polyline points="7,3 7,8 15,8" />
+          </svg>
+          <span id="modal-save-text">저장하기</span>
+        </button>
+        <a href="#" id="modal-source-link" class="modal-action-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15,3 21,3 21,9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+          원문 보기
+        </a>
+        <button id="modal-delete-btn" class="modal-action-btn modal-delete-btn" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3,6 5,6 21,6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+          삭제
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-content">
+      <p>© 2026 카드뉴스 메이커 — 뉴스를 더 쉽고 아름답게</p>
+      <p class="footer-sub">RSS 피드 기반 뉴스 수집 · 카드뉴스 자동 생성</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

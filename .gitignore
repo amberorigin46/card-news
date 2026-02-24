@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Cached data
+data/img_cache/
+data/saved_news.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
